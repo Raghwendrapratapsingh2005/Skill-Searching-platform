@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Swap Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <h1>Skill Swap Platform</h1>
+      <button id="loginBtn" class="btn">Login</button>
+    </div>
+  </header>
+  <main>
+    <section class="search-section container">
+      <select id="availabilityFilter">
+        <option value="">Availability</option>
+        <option value="weekends">Weekends</option>
+        <option value="evenings">Evenings</option>
+        <option value="anytime">Anytime</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="Search by skill...">
+      <button id="searchBtn" class="btn">Search</button>
+    </section>
+    <section id="userList" class="user-list container">
+      <!-- User cards will be rendered here by JS -->
+    </section>
+    <nav class="pagination container">
+      <button class="page-btn">&lt;</button>
+      <span class="page-numbers">1 2 3 4 5</span>
+      <button class="page-btn">&gt;</button>
+    </nav>
+  </main>
+  <script src="js/main.js"></script>
+</body>
+</html> 

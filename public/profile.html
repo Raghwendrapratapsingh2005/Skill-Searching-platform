@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile - Skill Swap Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .profile-container { max-width: 600px; margin: 2.5rem auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); padding: 2rem 1.5rem; }
+    .profile-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; }
+    .profile-photo-lg { width: 90px; height: 90px; border-radius: 50%; background: #dff9fb; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: #636e72; position: relative; }
+    .profile-photo-btns { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.5rem; }
+    .profile-fields { display: flex; flex-direction: column; gap: 1.2rem; }
+    .profile-row { display: flex; gap: 1.2rem; align-items: center; }
+    .profile-label { width: 120px; font-weight: 500; }
+    .profile-input, .profile-select { flex: 1; padding: 0.5rem; font-size: 1rem; border-radius: 4px; border: 1px solid #ccc; }
+    .skills-edit { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag-edit { background: #e1eafc; color: #273c75; border-radius: 12px; padding: 0.2rem 0.7rem; font-size: 0.97rem; display: flex; align-items: center; gap: 0.3rem; }
+    .remove-skill { color: #e17055; cursor: pointer; font-size: 1.1rem; margin-left: 0.2rem; }
+    .profile-actions { display: flex; gap: 1.2rem; margin-top: 2rem; justify-content: flex-end; }
+    .profile-nav { display: flex; gap: 1.2rem; margin-bottom: 1.5rem; justify-content: flex-end; }
+    @media (max-width: 600px) { .profile-container { margin: 1rem 0.2rem; padding: 1.2rem 0.5rem; } .profile-header { flex-direction: column; gap: 0.7rem; } .profile-row { flex-direction: column; align-items: stretch; gap: 0.5rem; } .profile-label { width: 100%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <h1>Skill Swap Platform</h1>
+      <img src="images/user-avatar.png" alt="User" style="width:40px;height:40px;border-radius:50%;background:#dff9fb;">
+    </div>
+  </header>
+  <main>
+    <div class="profile-container">
+      <div class="profile-nav">
+        <a href="swap-requests.html" class="btn">Swap Requests</a>
+        <a href="index.html" class="btn">Home</a>
+      </div>
+      <div class="profile-header">
+        <div class="profile-photo-lg" id="profilePhoto">A
+          <!-- Add/Edit/Remove buttons -->
+        </div>
+        <div class="profile-photo-btns">
+          <button class="btn" id="addEditPhotoBtn">Add/Edit</button>
+          <button class="btn" id="removePhotoBtn">Remove</button>
+        </div>
+      </div>
+      <form id="profileForm">
+        <div class="profile-fields">
+          <div class="profile-row">
+            <label class="profile-label">Name</label>
+            <input type="text" class="profile-input" id="nameInput" value="Alex Demo" required>
+          </div>
+          <div class="profile-row">
+            <label class="profile-label">Location</label>
+            <input type="text" class="profile-input" id="locationInput" value="" placeholder="Optional">
+          </div>
+          <div class="profile-row">
+            <label class="profile-label">Skills Offered</label>
+            <div class="skills-edit" id="skillsOffered">
+              <span class="skill-tag-edit">Graphic Design <span class="remove-skill">&times;</span></span>
+              <span class="skill-tag-edit">Video Editing <span class="remove-skill">&times;</span></span>
+              <span class="skill-tag-edit">Photoshop <span class="remove-skill">&times;</span></span>
+              <input type="text" class="profile-input" id="addSkillOffered" placeholder="Add skill..." style="max-width:120px;">
+            </div>
+          </div>
+          <div class="profile-row">
+            <label class="profile-label">Skills Wanted</label>
+            <div class="skills-edit" id="skillsWanted">
+              <span class="skill-tag-edit">Python <span class="remove-skill">&times;</span></span>
+              <span class="skill-tag-edit">Java Script <span class="remove-skill">&times;</span></span>
+              <span class="skill-tag-edit">Manager <span class="remove-skill">&times;</span></span>
+              <input type="text" class="profile-input" id="addSkillWanted" placeholder="Add skill..." style="max-width:120px;">
+            </div>
+          </div>
+          <div class="profile-row">
+            <label class="profile-label">Availability</label>
+            <select class="profile-select" id="availabilityInput">
+              <option value="">Select...</option>
+              <option value="weekends">Weekends</option>
+              <option value="evenings">Evenings</option>
+              <option value="anytime">Anytime</option>
+            </select>
+          </div>
+          <div class="profile-row">
+            <label class="profile-label">Profile</label>
+            <select class="profile-select" id="profileVisibility">
+              <option value="public">Public</option>
+              <option value="private">Private</option>
+            </select>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <button type="submit" class="btn">Save</button>
+          <button type="button" class="btn" id="discardBtn" style="background:#e17055;color:#fff;">Discard</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script src="js/profile.js"></script>
+</body>
+</html> 
